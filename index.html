@@ -1,129 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>1-Minute Call Rate Calculator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1-Minute Call Rate Calculator</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-    .card {
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 10px;
-      width: 340px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-    h2 {
-      text-align: center;
-      margin-bottom: 15px;
-    }
-    label {
-      font-size: 14px;
-      margin-top: 10px;
-      display: block;
-    }
-    input, select, button {
-      width: 100%;
-      margin-top: 5px;
-      padding: 8px;
-      font-size: 14px;
-    }
-    button {
-      background: #007bff;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      margin-top: 15px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #0056b3;
-    }
-    .result {
-      margin-top: 15px;
-      font-size: 15px;
-      background: #f1f1f1;
-      padding: 10px;
-      border-radius: 6px;
-    }
-    .note {
-      font-size: 12px;
-      color: #555;
-      margin-top: 8px;
-    }
-  </style>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 340px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+label {
+  font-size: 14px;
+  margin-top: 10px;
+  display: block;
+}
+
+input, select, button {
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px;
+  font-size: 14px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.result {
+  margin-top: 15px;
+  font-size: 15px;
+  background: #f1f1f1;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.note {
+  font-size: 12px;
+  color: #555;
+  margin-top: 8px;
+}
+</style>
 </head>
 
 <body>
-  <div class="card">
-    <h2>1-Minute Call Rate Calculator</h2>
 
-    <label>Call Rate (poisha)</label>
-    <input type="number" id="rate" value="14.8" step="0.1">
+<div class="card">
+<h2>1-Minute Call Rate Calculator</h2>
 
-    <label>Rate Entered For</label>
-    <select id="rateUnit">
-      <option value="1">1 Second</option>
-      <option value="10" selected>10 Seconds</option>
-      <option value="60">60 Seconds (1 Minute)</option>
-    </select>
+<label>Call Rate (poisha)</label>
+<input type="number" id="rate" value="14.8" step="0.1">
 
-    <label>Pulse</label>
-    <select id="pulse">
-      <option value="1">1 Second Pulse</option>
-      <option value="10" selected>10 Second Pulse</option>
-    </select>
+<label>Rate Entered For</label>
+<select id="rateUnit">
+  <option value="1">1 Second</option>
+  <option value="10" selected>10 Seconds</option>
+  <option value="60">60 Seconds (1 Minute)</option>
+</select>
 
-    <button onclick="calculate()">Calculate 1 Minute Cost</button>
+<label>Pulse</label>
+<select id="pulse">
+  <option value="1">1 Second Pulse</option>
+  <option value="10" selected>10 Second Pulse</option>
+</select>
 
-    <div class="result" id="result">Result will appear here</div>
+<button onclick="calculate()">Calculate 1 Minute Cost</button>
 
-    <div class="note">
-      • Always calculates for <b>1 minute</b><br>
-      • Always adds <b>one extra pulse</b><br>
-      • VAT fixed at <b>39%</b>
-    </div>
-  </div>
+<div class="result" id="result">Result will appear here</div>
 
-  <script>
-    function calculate() {
-      const rate = parseFloat(document.getElementById('rate').value);
-      const rateUnit = parseInt(document.getElementById('rateUnit').value);
-      const pulse = parseInt(document.getElementById('pulse').value);
+<div class="note">
+• Always calculates for <b>1 minute</b><br>
+• Charges by <b>pulse rounding only</b><br>
+• VAT fixed at <b>39%</b>
+</div>
+</div>
 
-      if (isNaN(rate) || rate <= 0) {
-        document.getElementById('result').innerText =
-          'Please enter a valid rate';
-        return;
-      }
+<script>
+function calculate() {
 
-      const actualSeconds = 60;
+  const rate = parseFloat(document.getElementById("rate").value);
+  const rateUnit = parseInt(document.getElementById("rateUnit").value);
+  const pulse = parseInt(document.getElementById("pulse").value);
 
-      // Pulse rounding + mandatory extra pulse
-      const chargedSeconds =
-        Math.ceil(actualSeconds / pulse) * pulse + pulse;
+  if (isNaN(rate) || rate <= 0) {
+    document.getElementById("result").innerText = "Please enter valid rate";
+    return;
+  }
 
-      // Convert entered rate to poisha per second
-      const ratePerSecond = rate / rateUnit;
+  const actualSeconds = 60;
 
-      const basePoisha = chargedSeconds * ratePerSecond;
-      const finalTk = (basePoisha / 100) * 1.39; // 39% VAT
+  // ✅ Only pulse rounding (NO extra pulse)
+  const chargedSeconds = Math.ceil(actualSeconds / pulse) * pulse;
 
-      document.getElementById('result').innerHTML = `
-        Actual Time: 60 sec<br>
-        Charged Time: ${chargedSeconds} sec<br>
-        Pulse: ${pulse} sec<br>
-        <b>1 Minute Cost: ৳${finalTk.toFixed(2)}</b>
-      `;
-    }
-  </script>
+  // Rate to poisha per second
+  const ratePerSecond = rate / rateUnit;
+
+  const totalPoisha = chargedSeconds * ratePerSecond;
+
+  // Add 39% VAT
+  const finalTk = (totalPoisha / 100) * 1.39;
+
+  document.getElementById("result").innerHTML = `
+    Actual Time: 60 sec<br>
+    Charged Time: ${chargedSeconds} sec<br>
+    Pulse: ${pulse} sec<br>
+    <b>1 Minute Cost: ৳${finalTk.toFixed(2)}</b>
+  `;
+}
+</script>
+
 </body>
 </html>
